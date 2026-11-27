@@ -10,7 +10,7 @@ Signal
   ReportedLaneFailed.LaneFailure      ; recorded; the lane failed only where the record did not need it
   ReportedUnread.RolloutFailure       ; recorded; its rollout, there already, could not be read
   ReportRefused.ReportFailure ]
-[ Observations.Vector<Observed>
+[ Observations.⟦ Observed ⟧
   Changed.[ Transition.{ FlowId Event State }
             Malformed.{ FlowId ByteOffset ParseFailure } ]
   Observation.[ Event.Event
