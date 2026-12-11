@@ -1,5 +1,11 @@
 # Upgrades
 
+## 0.8.1 — nexus aaf1949
+
+The contract repins nexus to aaf1949 (nexus-serving 0.10.1), so that Codex
+Harness Nexus line A 0.7.0 and translator 86999b7 share one nexus. The wire,
+the Signal types and the contract's digest are unchanged.
+
 ## 0.8.0 — UnboundPeer is gone: every caller's report is admitted
 
 A wire change: `ReportFailure` loses `UnboundPeer`, so the contract's digest

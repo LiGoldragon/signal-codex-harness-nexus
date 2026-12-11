@@ -4,7 +4,7 @@
   "git+https://github.com/LiGoldragon/ethos-zero?rev=e6081fccf52a60b8facd8f66b79f733f5e093689#36.0.0": "1y2d0jm5gmblnh9k1r2bpbz2fkjimd47vyk781npwv2gzrd9yd60",
   "git+https://github.com/LiGoldragon/flow?rev=58d9a7aef57b064bfa62de4a36730e0ea57de3dd#flow-ethos@0.62.0": "1mxi0a8i7qnr2zkzmxhih33fz0225gihndy7n2dnhyrmggyd9w9v",
   "git+https://github.com/LiGoldragon/harness-nexus-library?rev=0354a2e4de18d9833d9daceec87fdf72e43cd46b#0.3.1": "0hc7bqjw2v3fl9pkg72as02pi07z13fcq0k22qmq8rlaycx5q7ni",
-  "git+https://github.com/LiGoldragon/nexus?rev=b2f872e57ee40cce5c94c30b157fb161fff2140c#0.14.0": "16krva3r06k9zylclcc6my343y6i6252flidyg7441pi564hzf70",
+  "git+https://github.com/LiGoldragon/nexus?rev=aaf194984f5132a55a599288bc042687cd6b708d#0.15.0": "0zdjs9s3ffymc5x2la7fqmm21p7q4sgzhvrz4fkrwzsx25ixhvh5",
   "git+https://github.com/LiGoldragon/protos?rev=e1d7e966f5c2fbaa62c6fa543f1717f461eaa2a3#0.37.0": "0cdzr3dnm2d98scy3ycqqaschagxfh50gdzjn7yb6wvm4nldg2y0",
   "git+https://github.com/LiGoldragon/signal?rev=5864ab82392be20e01708a01c92c2e3638c49461#13.0.0": "0l62da43mmlclav0r9kwhbiy3kxxz1qx2hy3wn88v409s6381h8g"
 }
