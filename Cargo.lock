@@ -148,8 +148,8 @@ dependencies = [
 
 [[package]]
 name = "harness-nexus-library"
-version = "0.1.0"
-source = "git+https://github.com/LiGoldragon/harness-nexus-library?rev=3613d63d0994de7841bcf6f070c83bebb0ddfa5a#3613d63d0994de7841bcf6f070c83bebb0ddfa5a"
+version = "0.3.0"
+source = "git+https://github.com/LiGoldragon/harness-nexus-library?rev=a71ae5294b05a7ff846f88af7024fae52c15b483#a71ae5294b05a7ff846f88af7024fae52c15b483"
 dependencies = [
  "datom-codec",
  "flow-ethos",
@@ -400,7 +400,7 @@ dependencies = [
 
 [[package]]
 name = "signal-codex-harness-nexus"
-version = "0.4.0"
+version = "0.5.0"
 dependencies = [
  "datom-codec",
  "flow-ethos",

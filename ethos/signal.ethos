@@ -1,6 +1,6 @@
 Signal
 [ signal:Following
-  harness:[ Session FilePath Trigger Observed Event State Observable ]
+  harness:[ SessionId FilePath Trigger Observed Event State Observable ]
   flow:[ FlowId ]
   nexus_exchange:[ LaneFailure ] ]
 [ Report.Hook
@@ -22,7 +22,7 @@ Signal
   FieldPath.String
   ProducerOutput.String
   ReportFailure.[ Unconfigured
-                  Unregistered.Session
+                  Unregistered.SessionId
                   Unidentified.IdentityFailure
                   Unrecorded.MemoryFault
                   LaneFailed.LaneFailure             ; the translator's emission lane failed
@@ -31,8 +31,8 @@ Signal
                   UnknownFlow.FlowId                 ; no session holds the flow a reading names
                   PublisherRefused.SubscriberCapacity
                   Poisoned.HeldLock ]                ; a lock held through a panic: the Nexus ends
-  FoldRefusal.[ Unregistered.Session
-                SessionMismatch.{ Session Session }
+  FoldRefusal.[ Unregistered.SessionId
+                SessionMismatch.{ SessionId SessionId }
                 IdentityMismatch.{ FlowId FlowId }
                 WatchIdentityMismatch.{ FlowId FlowId }
                 InvalidOffset.ByteOffset
@@ -45,7 +45,7 @@ Signal
   RolloutLength.Integer
   MemoryFault.[ Unopened.Diagnostic
                 EngineFailed.Diagnostic
-                DuplicateSessions.{ Session RecordCount }
+                DuplicateSessions.{ SessionId RecordCount }
                 DuplicateConfigurations.RecordCount ]
   RecordCount.Integer
   SubscriberCapacity.Integer
@@ -60,7 +60,7 @@ Signal
                     Refused.{ ExitStatus.Integer Diagnostic }
                     UnreadableOutput.Diagnostic
                     MalformedIdentity.ProducerOutput ]
-  Hook.[ SessionStart.{ Session Option<FilePath> }
-         PermissionRequest.Session
-         PostToolUse.Session
-         PostCompact.{ Session Trigger } ] ]
+  Hook.[ SessionStart.{ SessionId Option<FilePath> }
+         PermissionRequest.SessionId
+         PostToolUse.SessionId
+         PostCompact.{ SessionId Trigger } ] ]

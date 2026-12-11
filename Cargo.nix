@@ -528,13 +528,13 @@ rec {
       };
       "harness-nexus-library" = rec {
         crateName = "harness-nexus-library";
-        version = "0.1.0";
+        version = "0.3.0";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/harness-nexus-library";
-          rev = "3613d63d0994de7841bcf6f070c83bebb0ddfa5a";
-          sha256 = "0s56yv6vhd8992hbqn277nmdqxmpn2xkvf9szlispr71fmq00k2j";
+          rev = "a71ae5294b05a7ff846f88af7024fae52c15b483";
+          sha256 = "0hlp2n728zg24654ima7k3x7jxvj0lqrwzhgj11180xpi0pkzjq7";
         };
         libName = "harness";
         dependencies = [
@@ -1367,7 +1367,7 @@ rec {
       };
       "signal-codex-harness-nexus" = rec {
         crateName = "signal-codex-harness-nexus";
-        version = "0.4.0";
+        version = "0.5.0";
         edition = "2024";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./.; };
         libName = "signal_codex_harness_nexus";

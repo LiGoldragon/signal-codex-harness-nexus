@@ -76,7 +76,7 @@ pub struct ProducerOutput(pub alloc::string::String);
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub enum ReportFailure {
     Unconfigured,
-    Unregistered(harness::Session),
+    Unregistered(harness::SessionId),
     Unidentified(IdentityFailure),
     Unrecorded(MemoryFault),
     LaneFailed(nexus_exchange::LaneFailure),
@@ -90,8 +90,8 @@ pub enum ReportFailure {
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub struct SessionMismatch_Data {
-    pub first_session: harness::Session,
-    pub second_session: harness::Session,
+    pub first_session_id: harness::SessionId,
+    pub second_session_id: harness::SessionId,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -125,7 +125,7 @@ pub struct StaleReading_Data {
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub enum FoldRefusal {
-    Unregistered(harness::Session),
+    Unregistered(harness::SessionId),
     SessionMismatch(SessionMismatch_Data),
     IdentityMismatch(IdentityMismatch_Data),
     WatchIdentityMismatch(WatchIdentityMismatch_Data),
@@ -157,7 +157,7 @@ pub struct RolloutLength(pub i64);
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub struct DuplicateSessions_Data {
-    pub session: harness::Session,
+    pub session_id: harness::SessionId,
     pub record_count: RecordCount,
 }
 #[rustfmt::skip]
@@ -213,14 +213,14 @@ pub enum IdentityFailure {
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub struct SessionStart_Data {
-    pub session: harness::Session,
+    pub session_id: harness::SessionId,
     pub file_path_option: core::option::Option<harness::FilePath>,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub struct PostCompact_Data {
-    pub session: harness::Session,
+    pub session_id: harness::SessionId,
     pub trigger: harness::Trigger,
 }
 #[rustfmt::skip]
@@ -228,8 +228,8 @@ pub struct PostCompact_Data {
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub enum Hook {
     SessionStart(SessionStart_Data),
-    PermissionRequest(harness::Session),
-    PostToolUse(harness::Session),
+    PermissionRequest(harness::SessionId),
+    PostToolUse(harness::SessionId),
     PostCompact(PostCompact_Data),
 }
 #[rustfmt::skip]
