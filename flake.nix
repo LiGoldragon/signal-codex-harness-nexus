@@ -12,6 +12,9 @@
       generated = pkgs.runCommand "signal-codex-harness-nexus-generated" {
         nativeBuildInputs = [ ethos.packages.${pkgs.stdenv.hostPlatform.system}.ethos-zero ];
       } ''
+        mkdir -p "$PWD/configuration/nexus"
+        echo '{ 4096 4096 4096 }' > "$PWD/configuration/nexus/ethos-zero.datom"
+        export XDG_CONFIG_HOME="$PWD/configuration"
         ethos-zero "Generate.{ [ ${./ethos}/signal.ethos ] $PWD/generated }"
         diff -u ${./src/generated/signal.rs} generated/signal.rs
         touch "$out"

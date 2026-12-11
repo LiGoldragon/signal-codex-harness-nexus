@@ -1,13 +1,13 @@
 Signal
-[ signal:Following
-  harness:[ SessionId FilePath Trigger Observed Event State Observable ]
-  flow:[ FlowId ]
-  nexus_exchange:[ LaneFailure ] ]
+[ :signal:Following
+  :harness:[ SessionId FilePath Trigger Observed Event State Observable ]
+  :flow:[ FlowId ]
+  :nexus:[ Unobserved ] ]
 [ Report.Hook
   Subscribe ]
 [ Reported
   Subscribed.Stream<Observations Changed>
-  ReportedLaneFailed.LaneFailure      ; recorded; the lane failed only where the record did not need it
+  ReportedUnobserved.Unobserved      ; recorded; an emission's outcome went unobserved only where the record did not need it
   ReportedUnread.RolloutFailure       ; recorded; its rollout, there already, could not be read
   ReportRefused.ReportFailure ]
 [ Observations.⟦ Observed ⟧
@@ -25,7 +25,7 @@ Signal
                   Unregistered.SessionId
                   Unidentified.IdentityFailure
                   Unrecorded.MemoryFault
-                  LaneFailed.LaneFailure             ; the translator's emission lane failed
+                  Unobserved.Unobserved              ; no outcome of the translator's emission was observed
                   FoldRefused.FoldRefusal
                   Unreadable.RolloutFailure
                   UnknownFlow.FlowId                 ; no session holds the flow a reading names
