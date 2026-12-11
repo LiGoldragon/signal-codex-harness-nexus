@@ -328,7 +328,7 @@ dependencies = [
 
 [[package]]
 name = "signal-codex-harness-nexus"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "datom-codec",
  "flow-ethos",

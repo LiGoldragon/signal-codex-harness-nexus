@@ -1,5 +1,11 @@
 # Upgrades
 
+## 0.7.0 — a caller other than the paired translator is told UnboundPeer
+
+A wire change: `ReportFailure` gains `UnboundPeer`. Only the paired
+translator reports; a caller turned away is told why, with the word the
+Capsule uses. Its daemon and tests move with it.
+
 ## 0.6.0 — onto ethos-zero 36 and signal 13; a lane failure is Unobserved
 
 A wire change: the contract's text changed, so its digest moved, and a peer

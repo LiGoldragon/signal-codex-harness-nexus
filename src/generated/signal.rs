@@ -121,6 +121,7 @@ pub enum ReportFailure {
     UnknownFlow(flow::FlowId),
     PublisherRefused(SubscriberCapacity),
     Poisoned(HeldLock),
+    UnboundPeer,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
