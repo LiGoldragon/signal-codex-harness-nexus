@@ -30,8 +30,7 @@ Signal
                   Unreadable.RolloutFailure
                   UnknownFlow.FlowId                 ; no session holds the flow a reading names
                   PublisherRefused.SubscriberCapacity
-                  Poisoned.HeldLock                  ; a lock held through a panic: the Nexus ends
-                  UnboundPeer ]                      ; a caller other than the paired translator, which alone reports
+                  Poisoned.HeldLock ]                ; a lock held through a panic: the Nexus ends
   FoldRefusal.[ Unregistered.SessionId
                 SessionMismatch.{ SessionId SessionId }
                 IdentityMismatch.{ FlowId FlowId }

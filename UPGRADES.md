@@ -1,5 +1,17 @@
 # Upgrades
 
+## 0.8.0 — UnboundPeer is gone: every caller's report is admitted
+
+A wire change: `ReportFailure` loses `UnboundPeer`, so the contract's digest
+moved from 0.7.0's, and a peer built on 0.7.0 is refused at the greeting. The
+authored text is 0.6.0's again, byte for byte, so a peer built on 0.6.0
+greets with the same digest.
+
+A Nexus keeps nobody out (osh7, withdrawing e1am): its daemon admits a report
+from any caller that reaches its public socket, as the train's serving does,
+and no caller is refused for not being the paired translator. Its daemon and
+tests move with it.
+
 ## 0.7.0 — a caller other than the paired translator is told UnboundPeer
 
 A wire change: `ReportFailure` gains `UnboundPeer`. Only the paired
