@@ -7,7 +7,7 @@ Signal
   Subscribe ]
 [ Reported
   Subscribed.Stream<Observations Changed>
-  ReportedUnobserved      ; recorded; an emission's outcome went unobserved only where the record did not need it
+  ReportedUnobserved.Unobserved      ; recorded; an emission's outcome went unobserved only where the record did not need it
   ReportedUnread.RolloutFailure       ; recorded; its rollout, there already, could not be read
   ReportRefused.ReportFailure ]
 [ Observations.⟦ Observed ⟧

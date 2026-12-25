@@ -380,7 +380,7 @@ pub enum Input {
 pub enum Output {
     Reported,
     Subscribed(signal::Frame<Observations, Changed>),
-    ReportedUnobserved,
+    ReportedUnobserved(nexus::Unobserved),
     ReportedUnread(RolloutFailure),
     ReportRefused(ReportFailure),
 }
@@ -423,7 +423,7 @@ impl Answerable for Input {
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(-7201647030796412524i64),
+    ::signal::ContractDigest(-5114529791234297907i64),
     &[::signal::DIGEST, ::harness::DIGEST, ::flow::DIGEST, ::nexus::DIGEST],
 );
 #[rustfmt::skip]
