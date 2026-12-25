@@ -40,3 +40,11 @@ move with it.
   is `ReportedUnobserved.Unobserved`, and `ReportFailure.LaneFailed.LaneFailure`
   is `ReportFailure.Unobserved.Unobserved`. The contract takes `nexus` where it
   took `nexus-exchange`.
+
+## 0.9.0 — Signal for the Flow turnover
+
+The ordinary contract uses new Flow's FlowId through Signal, not flow-ethos.
+Observation.Event is written once. ReportFailure uses IdentityFailure,
+MemoryFault, Unobserved, FoldRefusal and RolloutFailure. The contained
+Harness events and state take their new names. The generated greeting
+changes; switch clients and pair together at the turnover.

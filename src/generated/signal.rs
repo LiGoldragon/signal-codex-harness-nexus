@@ -89,21 +89,54 @@ pub enum ParseFailure {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct Diagnostic(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for Diagnostic {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct FieldPath(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for FieldPath {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct ProducerOutput(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for ProducerOutput {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
@@ -113,11 +146,11 @@ pub struct ProducerOutput(pub alloc::string::String);
 pub enum ReportFailure {
     Unconfigured,
     Unregistered(harness::SessionId),
-    Unidentified(IdentityFailure),
-    Unrecorded(MemoryFault),
+    IdentityFailure(IdentityFailure),
+    MemoryFault(MemoryFault),
     Unobserved(nexus::Unobserved),
-    FoldRefused(FoldRefusal),
-    Unreadable(RolloutFailure),
+    FoldRefusal(FoldRefusal),
+    RolloutFailure(RolloutFailure),
     UnknownFlow(flow::FlowId),
     PublisherRefused(SubscriberCapacity),
     Poisoned(HeldLock),
@@ -347,7 +380,7 @@ pub enum Input {
 pub enum Output {
     Reported,
     Subscribed(signal::Frame<Observations, Changed>),
-    ReportedUnobserved(nexus::Unobserved),
+    ReportedUnobserved,
     ReportedUnread(RolloutFailure),
     ReportRefused(ReportFailure),
 }
@@ -387,4 +420,17 @@ impl Answerable for Input {
             }
         }
     }
+}
+#[rustfmt::skip]
+pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+    ::signal::ContractDigest(-7201647030796412524i64),
+    &[::signal::DIGEST, ::harness::DIGEST, ::flow::DIGEST, ::nexus::DIGEST],
+);
+#[rustfmt::skip]
+impl ::signal::Contracted for Input {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = DIGEST;
+}
+#[rustfmt::skip]
+impl ::signal::Greeting for Input {
+    const GREETING: ::signal::ContractDigest = DIGEST;
 }
