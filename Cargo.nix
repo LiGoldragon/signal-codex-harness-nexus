@@ -275,62 +275,6 @@ rec {
         sha256 = "03swzqznragy8n0x31lqc78g2af054jwivp7lkrbrc0khz74lyl7";
 
       };
-      "ethos-zero" = rec {
-        crateName = "ethos-zero";
-        version = "54.0.0";
-        edition = "2024";
-        crateBin = [];
-        workspace_member = null;
-        src = pkgs.fetchgit {
-          url = "https://github.com/LiGoldragon/ethos-zero";
-          rev = "75fa8a10689914efbead641e12c85e787e719a79";
-          sha256 = "0cb64m03zm87hr1gnkhpdrhsssv0pi4xgdvk6mymf60bncvvmi8n";
-        };
-        libName = "ethos_zero";
-        dependencies = [
-          {
-            name = "datom-codec";
-            packageId = "datom-codec";
-            features = [ "rkyv" ];
-          }
-          {
-            name = "fnv";
-            packageId = "fnv";
-          }
-          {
-            name = "prettyplease";
-            packageId = "prettyplease";
-          }
-          {
-            name = "proc-macro2";
-            packageId = "proc-macro2";
-          }
-          {
-            name = "protos";
-            packageId = "protos";
-            features = [ "rkyv" ];
-          }
-          {
-            name = "quote";
-            packageId = "quote";
-          }
-          {
-            name = "rkyv";
-            packageId = "rkyv";
-            usesDefaultFeatures = false;
-            features = [ "std" "bytecheck" "little_endian" "pointer_width_32" "unaligned" ];
-          }
-          {
-            name = "syn";
-            packageId = "syn 3.0.5";
-            features = [ "full" ];
-          }
-        ];
-        features = {
-          "default" = [ "datom" ];
-        };
-        resolvedDefaultFeatures = [ "datom" "default" ];
-      };
       "fnv" = rec {
         crateName = "fnv";
         version = "1.0.7";
@@ -429,13 +373,13 @@ rec {
       };
       "harness-nexus-library" = rec {
         crateName = "harness-nexus-library";
-        version = "1.3.1";
+        version = "1.3.2";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/harness-nexus-library";
-          rev = "7fb3288e266b3036df6f11e7f598f63c2b5db511";
-          sha256 = "1jrhykx2cyhqqcy06h6vvqn5n2v30w6cbcl1g26kjk6r7pczjsmw";
+          rev = "d18962218c84bb399abab2e1315d639c7a616587";
+          sha256 = "1d8jg4cf74chgfkrjcv5w4r5im3n3w7ylkp47mgp4sfc4pn7sk56";
         };
         libName = "harness";
         dependencies = [
@@ -551,6 +495,62 @@ rec {
         };
         resolvedDefaultFeatures = [ "std" ];
       };
+      "logos-zero" = rec {
+        crateName = "logos-zero";
+        version = "55.0.0";
+        edition = "2024";
+        crateBin = [];
+        workspace_member = null;
+        src = pkgs.fetchgit {
+          url = "https://github.com/LiGoldragon/logos-zero";
+          rev = "750804a0b434367d558c5fd5ab0a198effc6ccd2";
+          sha256 = "1h228m6vh4sawki0lli1421z092h9hyfcbgr6wy1yd6pihmy64jf";
+        };
+        libName = "logos_zero";
+        dependencies = [
+          {
+            name = "datom-codec";
+            packageId = "datom-codec";
+            features = [ "rkyv" ];
+          }
+          {
+            name = "fnv";
+            packageId = "fnv";
+          }
+          {
+            name = "prettyplease";
+            packageId = "prettyplease";
+          }
+          {
+            name = "proc-macro2";
+            packageId = "proc-macro2";
+          }
+          {
+            name = "protos";
+            packageId = "protos";
+            features = [ "rkyv" ];
+          }
+          {
+            name = "quote";
+            packageId = "quote";
+          }
+          {
+            name = "rkyv";
+            packageId = "rkyv";
+            usesDefaultFeatures = false;
+            features = [ "std" "bytecheck" "little_endian" "pointer_width_32" "unaligned" ];
+          }
+          {
+            name = "syn";
+            packageId = "syn 3.0.5";
+            features = [ "full" ];
+          }
+        ];
+        features = {
+          "default" = [ "datom" ];
+        };
+        resolvedDefaultFeatures = [ "datom" "default" ];
+      };
       "munge" = rec {
         crateName = "munge";
         version = "0.4.7";
@@ -599,13 +599,13 @@ rec {
       };
       "nexus" = rec {
         crateName = "nexus";
-        version = "0.21.0";
+        version = "0.21.1";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/nexus";
-          rev = "ee666a19cf9897391101625e2974cb51cc4938f5";
-          sha256 = "1nihvwna006v0n5camrz6pfw21lqhjmjn53hxg9k9kbsybdr7v89";
+          rev = "268ca5fff1772e24c367be65074f848d4f9c5206";
+          sha256 = "0gnrans7r49s2l4k218q0abisqj0mkhyx1d7i5fmqljxhanl334n";
         };
         dependencies = [
           {
@@ -646,8 +646,8 @@ rec {
         ];
         buildDependencies = [
           {
-            name = "ethos-zero";
-            packageId = "ethos-zero";
+            name = "logos-zero";
+            packageId = "logos-zero";
           }
         ];
         devDependencies = [
@@ -1080,7 +1080,7 @@ rec {
       };
       "signal-codex-harness-nexus" = rec {
         crateName = "signal-codex-harness-nexus";
-        version = "0.10.1";
+        version = "0.10.2";
         edition = "2024";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./.; };
         libName = "signal_codex_harness_nexus";
@@ -1131,13 +1131,13 @@ rec {
       };
       "signal-curriculum-nexus" = rec {
         crateName = "signal-curriculum-nexus";
-        version = "0.22.0";
+        version = "0.23.2";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/signal-curriculum-nexus";
-          rev = "9b08fb6c0f2539988a5cd83507d1cbc8a1c5d506";
-          sha256 = "1lqk7gqkgmxxb73xv9yx00g49sl0n2yn3xxy61lk5ysrs0brh8vy";
+          rev = "032a06e8bb1b294773e1115fd9a088092db3d750";
+          sha256 = "0sf0cnbyqf8c3a6jqpl8yhdjx72g9mqz4zv3231gvsn5wkf3gdh2";
         };
         libName = "signal_curriculum_nexus";
         dependencies = [
@@ -1176,8 +1176,8 @@ rec {
         ];
         buildDependencies = [
           {
-            name = "ethos-zero";
-            packageId = "ethos-zero";
+            name = "logos-zero";
+            packageId = "logos-zero";
           }
         ];
         features = {
@@ -1188,13 +1188,13 @@ rec {
       };
       "signal-flow" = rec {
         crateName = "signal-flow";
-        version = "1.10.5";
+        version = "1.10.7";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/flow";
-          rev = "af54f9b8950dd22b724bde5c692159eef1f0b538";
-          sha256 = "031xgr33b7lx20ninrl1f69r86r7ssq1hx6y8lcapclrwa46ggl5";
+          rev = "583d9f1a9e527762ccaf5e46e0dc7ae82e0faad8";
+          sha256 = "0lp7xkq4ywmhybzgmmw2z9ifcsrmc84cggx4d8gn8pxdk9xxblab";
         };
         libName = "signal_flow";
         dependencies = [
@@ -1453,13 +1453,13 @@ rec {
       };
       "translator-contract" = rec {
         crateName = "translator-contract";
-        version = "0.9.0";
+        version = "0.9.2";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/translator";
-          rev = "b12f2e732ad79e92bcd8b08c7f794869d2b6557d";
-          sha256 = "108nmih9z1vly7n11mqnqz907a28084zayxypgpzncc463gp0b8b";
+          rev = "62dc649ef128e337daa9808d0ef33bba148018ad";
+          sha256 = "1z6wwl3v9hs7dja7pk2v4ka87fphh5896724m7mpky42y9fij1xx";
         };
         libName = "translator_contract";
         dependencies = [
