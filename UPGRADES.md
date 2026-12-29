@@ -1,5 +1,16 @@
 # Upgrades
 
+## 0.10.0 — the Codex public contract on Flow 1.10.5
+
+Update the public client with the matching meta client and Codex Harness
+pair. This port changes the public greeting; it does not introduce a new
+Codex message shape.
+
+The `flow` import is still `signal-flow` and `FlowId` is still a string
+newtype. The pin moves from the staged turnover revision to Flow 1.10.5
+(`af54f9b`); the harness library uses that same revision. The ordinary
+contract composes Flow's namespace digest.
+
 ## 0.8.1 — nexus aaf1949
 
 The contract repins nexus to aaf1949 (nexus-serving 0.10.1), so that Codex
