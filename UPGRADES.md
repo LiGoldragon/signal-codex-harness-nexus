@@ -1,5 +1,11 @@
 # Upgrades
 
+## 0.10.1 — Logos Zero 55
+
+The declaration and its generator are named Logos. The generated Rust
+public API and public greeting are unchanged from 0.10.0. No peer needs
+to move with this revision.
+
 ## 0.10.0 — the Codex public contract on Flow 1.10.5
 
 Update the public client with the matching meta client and Codex Harness
